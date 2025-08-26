@@ -12,15 +12,109 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark mode via class for next-themes */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+html { scroll-behavior: smooth; }
+
+/* Subtle utilities */
+::selection { background-color: color-mix(in oklch, var(--foreground), transparent 85%); }
+
+/* Aurora animated background */
+.aurora-container {
+  position: absolute;
+  inset: -20% -10% -10% -10%;
+  filter: blur(60px) saturate(120%);
+  opacity: 0.8;
+}
+
+.aurora-blob {
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  max-width: 900px;
+  max-height: 900px;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+}
+
+.aurora-1 { 
+  left: -10%; top: -10%;
+  /* Purple */
+  background: radial-gradient(closest-side, color-mix(in oklch, #7c3aed 72%, transparent), transparent 70%);
+  animation: aurora-drift-1 22s ease-in-out infinite alternate;
+}
+.aurora-2 { 
+  right: -5%; top: 10%;
+  /* Teal */
+  background: radial-gradient(closest-side, color-mix(in oklch, #06b6d4 68%, transparent), transparent 70%);
+  animation: aurora-drift-2 26s ease-in-out infinite alternate;
+}
+.aurora-3 { 
+  left: 20%; bottom: -15%;
+  /* Blue */
+  background: radial-gradient(closest-side, color-mix(in oklch, #3b82f6 66%, transparent), transparent 70%);
+  animation: aurora-drift-3 28s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift-1 {
+  0% { transform: translate3d(0,0,0) rotate(0deg) scale(1); opacity: .9; }
+  50% { transform: translate3d(10%,5%,0) rotate(15deg) scale(1.05); opacity: .8; }
+  100% { transform: translate3d(25%, -10%, 0) rotate(35deg) scale(1.08); opacity: .75; }
+}
+@keyframes aurora-drift-2 {
+  0% { transform: translate3d(0,0,0) rotate(0deg) scale(1); opacity: .8; }
+  50% { transform: translate3d(-8%,10%,0) rotate(-10deg) scale(1.04); opacity: .75; }
+  100% { transform: translate3d(-22%,-6%,0) rotate(-28deg) scale(1.07); opacity: .7; }
+}
+@keyframes aurora-drift-3 {
+  0% { transform: translate3d(0,0,0) rotate(0deg) scale(1); opacity: .85; }
+  50% { transform: translate3d(6%,-6%,0) rotate(8deg) scale(1.03); opacity: .8; }
+  100% { transform: translate3d(-12%,6%,0) rotate(24deg) scale(1.06); opacity: .75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob { animation: none !important; }
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklch, var(--foreground), transparent 80%),
+    transparent
+  );
+  opacity: .7;
+}
+
+/* Shine effect for cards and buttons */
+.shine-wrap { position: relative; overflow: hidden; }
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: -150% auto auto -150%;
+  width: 50%;
+  height: 300%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.25) 50%, transparent 100%);
+  transform: rotate(25deg);
+  transition: transform .6s ease, left .6s ease, top .6s ease;
+  pointer-events: none;
+}
+.shine:hover::after, .group:hover .shine::after {
+  left: 120%;
+  top: -120%;
 }
